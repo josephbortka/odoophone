@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Applied in code on top of the theme, see OdooTheme.applyTo: Linphone gives every screen the
+         colors of the phone's wallpaper, which would replace these. -->
+    <style name="ThemeOverlay.Odoo.Colors" parent="">
+        <item name="colorPrimary">@color/odoo_primary</item>
+        <item name="colorOnPrimary">@color/odoo_on_primary</item>
+    </style>
+
+    <style name="Theme.Odoo.Settings" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/odoo_primary</item>
+        <item name="colorOnPrimary">@color/odoo_on_primary</item>
+    </style>
+
+    <style name="Theme.Odoo.Translucent" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/odoo_primary</item>
+        <item name="colorOnPrimary">@color/odoo_on_primary</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

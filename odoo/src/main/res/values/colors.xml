@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Odoo's brand color, same value as OdooTheme.ODOO_PURPLE -->
+    <color name="odoo_purple">#714B67</color>
+    <color name="odoo_primary">@color/odoo_purple</color>
+    <color name="odoo_on_primary">#FFFFFF</color>
+</resources>

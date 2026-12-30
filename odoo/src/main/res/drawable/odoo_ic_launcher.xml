@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The app's icon: a ring in Odoo's purple, white inside, with a phone handset in the middle.
+  An adaptive icon, so the purple reaches the edge whatever shape the launcher cuts icons to.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/odoo_purple" />
+    <foreground android:drawable="@drawable/odoo_ic_launcher_foreground" />
+</adaptive-icon>

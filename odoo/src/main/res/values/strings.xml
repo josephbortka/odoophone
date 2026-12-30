@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="odoo_settings_title">Odoo</string>
+    <string name="odoo_enabled">Ask which number to call from</string>
+    <string name="odoo_show_line">Show which line a call is on</string>
+    <string name="odoo_url_hint">Odoo address (https://…)</string>
+    <string name="odoo_api_key_hint">Odoo API key</string>
+    <string name="odoo_api_key_help">Create one in Odoo under My Profile › Account Security › New API Key.</string>
+    <string name="odoo_save">Save and load numbers</string>
+    <string name="odoo_loading">Loading numbers from Odoo…</string>
+    <string name="odoo_loaded">%1$d numbers loaded.</string>
+    <string name="odoo_error">Could not load numbers: %1$s</string>
+    <string name="odoo_missing">Enter the Odoo address and an API key first.</string>
+    <string name="odoo_numbers_header">Your numbers (tap to rename)</string>
+    <string name="odoo_no_numbers">No numbers loaded yet.</string>
+    <string name="odoo_forget">Forget remembered choices</string>
+    <string name="odoo_forgotten">Remembered choices cleared.</string>
+    <string name="odoo_rename_title">Name for %1$s</string>
+    <string name="odoo_picker_title">Choose number for this call</string>
+    <string name="odoo_picker_calling">Calling %1$s</string>
+    <string name="odoo_picker_remember">Remember this choice for this number</string>
+    <string name="odoo_default_tag">Default</string>
+    <string name="odoo_line_incoming">To %1$s</string>
+    <string name="odoo_line_outgoing">From %1$s</string>
+    <string name="odoo_kind_personal">Personal number</string>
+    <string name="odoo_kind_call_group">Call group</string>
+    <string name="odoo_kind_queue">Queue</string>
+    <string name="odoo_kind_ivr">IVR</string>
+    <string name="odoo_kind_call_flow">Call flow</string>
+    <string name="odoo_kind_shared">Shared number</string>
+    <string name="odoo_settings">Settings</string>
+    <string name="odoo_color_scheme">Color scheme</string>
+    <string name="odoo_color_scheme_default_company">Default company</string>
+    <string name="odoo_color_scheme_default_company_named">Default company (%s)</string>
+    <string name="odoo_color_scheme_odoo">Odoo default colors</string>
+</resources>

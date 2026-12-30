@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application>
+        <!-- Opened from the "Odoo" row of Linphone's settings, see OdooSettingsEntry -->
+        <activity
+            android:name=".OdooSettingsActivity"
+            android:exported="false"
+            android:label="@string/odoo_settings_title"
+            android:theme="@style/Theme.Odoo.Settings"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".CallerIdPickerActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density"
+            android:exported="false"
+            android:noHistory="true"
+            android:theme="@style/Theme.Odoo.Translucent" />
+    </application>
+</manifest>
