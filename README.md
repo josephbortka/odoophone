@@ -11,13 +11,15 @@ numbers from one Odoo user account.
 
 One person may run a handyman business, chair a campaign committee and manage a youth soccer
 league, each with its own phone number on one Odoo account. Odoo sets Linphone up as the phone
-app, and Linphone does not know about those numbers. OdooPhone is Linphone plus three things:
+app, and Linphone does not know about those numbers. OdooPhone is Linphone plus these things:
 
 - **Calling out:** it asks which of your numbers to call from, the way a dual-SIM phone asks
   which SIM to use. It can remember the choice per contact.
 - **During any call:** it shows which of your numbers the call is on, with the organization's
   name, logo and color, so you know whom to answer as.
-- **Look:** the app takes the colors of the organization you choose.
+- **Look:** the app takes the colors of the organization you choose, and has its own name and
+  icon.
+- **Dial pad:** every key beeps when you type a number quickly.
 
 Everything else (calling, encryption, contacts, messages) is Linphone, unchanged.
 
@@ -39,7 +41,9 @@ There is no app store listing. Either:
   manager); or
 - build it yourself, see [Build](#build).
 
-OdooPhone installs next to Linphone, it does not replace it.
+OdooPhone is a separate app with its own app ID (`com.oliverpmorton.odoophone`). If Linphone
+is also on the phone, the two sit side by side and neither replaces the other. You do not need
+Linphone installed.
 
 Releases are named after the Linphone version they are built on, followed by `-odooN`. The
 current one, `6.3.0-alpha-odoo1`, is built on Linphone's development branch, so it is marked

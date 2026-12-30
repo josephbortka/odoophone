@@ -35,7 +35,15 @@ everything else are Linphone's, and stay up to date with it.
 - **Names, logos and colors**: each number is shown with the name and the logo of its company,
   both read from Odoo, and the app takes the colors of a company of your choice.
 
-Written against Odoo 20 (Odoo Phone Service) and Linphone Android 6.2.
+- **Dial pad tones**: every key beeps while typing a number, also when typing fast.
+- **Its own identity**: the name OdooPhone, its own icon and its own app ID, so it is a
+  separate app from Linphone.
+
+Both the question before a call and the company line can be switched off under
+*Settings › Odoo*.
+
+Written against Odoo 20 (Odoo Phone Service) and the development branch of Linphone Android
+(6.3.0-alpha).
 
 ## How to set it up
 
@@ -248,7 +256,7 @@ have. Without it the calls still ring, only without the company.
 
 ## Hooks in Linphone's own code
 
-This is the complete list. `git diff master -- . ':!odoo'` shows them all; each is marked with
+This is the complete list. `git diff upstream/master -- . ':!odoo'` shows them all; each is marked with
 an `Odoo` comment.
 
 | File | Change |
@@ -269,10 +277,12 @@ an `Odoo` comment.
 
 ## Following upstream
 
-The integration lives on the `odoo` branch, on top of upstream `master`:
+The integration lives on the `odoophone` branch, on top of Linphone's `master`. Linphone's
+repository is the remote named `upstream` (add it once in a fresh clone):
 
-    git fetch origin
-    git rebase origin/master
+    git remote add upstream https://gitlab.linphone.org/BC/public/linphone-android.git
+    git fetch upstream
+    git rebase upstream/master
 
 Conflicts can only happen on the few lines above. If upstream moved one of them, re-add the
 hook where the code went. `odoo/build.gradle.kts` repeats `compileSdk` and the Java version of
@@ -302,7 +312,8 @@ screen, and the app changing color when another color scheme is chosen.
 
 They cover what does not need a phone: matching phone numbers written in different ways
 (`PhoneNumbersTest`), choosing a palette for a color (`LinphonePalettesTest`), saving and
-reading back numbers and companies (`OdooNumberTest`), and reading Odoo's answers, including a
+reading back numbers and companies (`OdooNumberTest`), which tone belongs to which dial pad
+key (`DialPadTonesTest`), and reading Odoo's answers, including a
 user without access to the phone configuration and the lookup of the dialed number
 (`OdooClientTest`, against canned answers given through `OdooTransport`).
 
