@@ -46,6 +46,7 @@ app/src/main/java/org/linphone/core/CorePreferences.kt|OdooTheme.linphonePalette
 app/src/main/java/org/linphone/notifications/NotificationsManager.kt|OdooCallerId.lineFor
 app/src/main/java/org/linphone/ui/call/CallActivity.kt|OdooTheme.callPalette
 app/src/main/java/org/linphone/ui/main/settings/fragment/SettingsFragment.kt|OdooSettingsEntry.addAbove
+app/src/main/java/org/linphone/ui/main/history/model/NumpadModel.kt|DialPadTones.play
 '
 # The app's name, one line in each language file.
 name_files='app/src/main/res/values*/strings.xml'

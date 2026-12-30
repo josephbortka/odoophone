@@ -235,6 +235,7 @@ have. Without it the calls still ring, only without the company.
 | `OdooSettingsEntry.kt` | The "Odoo" row added to Linphone's settings screen. |
 | `OdooCompany.kt` | A company of the Odoo database, as far as the color scheme needs it. |
 | `LinphonePalettes.kt` | Which of Linphone's built-in palettes is nearest to a color. |
+| `DialPadTones.kt` | The beep of each dial pad key while typing a number. |
 | `PhoneNumbers.kt` | Comparing phone numbers written in different ways. |
 | `SUGGESTIONS_FOR_ODOO.md` | What Odoo could offer so that this app needs fewer workarounds. |
 | `check-hooks.sh` | Checks that the fork only differs from upstream at the hooks listed below. |
@@ -259,6 +260,7 @@ an `Odoo` comment.
 | `ui/main/settings/fragment/SettingsFragment.kt` | `OdooSettingsEntry.addAbove(binding.advancedSettings)`: the "Odoo" row. Linphone's layout file is not modified, the row is built in code and styled after the "Advanced settings" row. |
 | `core/CorePreferences.kt`, `themeMainColor` | `OdooTheme.linphonePalette(context) ?:` in front of the stored value: the color scheme. Also what starts the screen watcher, which redraws screens on a color change and puts the company banner on the call screen. |
 | `ui/call/CallActivity.kt`, `getTheme()` | `OdooTheme.callPalette(...) ?:` in front of the theme preference: the call screen's colors |
+| `ui/main/history/model/NumpadModel.kt` | `startPlayingDtmf()` and `stopPlayingDtmf()`: outside of a call, `DialPadTones` plays the key tones, so that every key beeps when typing fast. Two lines |
 | `README.md` | Replaced by the fork's front page. Linphone's own is kept as `README.linphone.md`: after an update that changes Linphone's README, take their version into that file |
 | `app/google-services.json` | Removed. It is the configuration of Linphone's own Firebase project, which only serves Linphone's app ID; with another ID the build fails on it. Without the file Linphone's build turns Firebase push off by itself. To redo after an update brings it back: `git rm app/google-services.json` |
 | `res/values/strings.xml` | The welcome screen's texts, English only: `welcome_page_subtitle` ("to &appName;", so it reads "Welcome to OdooPhone") `welcome_page_1_message` (what the app is and who it is for) and `welcome_page_3_message` (open source, built on Linphone). Other languages keep Linphone's texts |

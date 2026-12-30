@@ -27,6 +27,7 @@ import androidx.lifecycle.MutableLiveData
 import org.linphone.LinphoneApplication.Companion.coreContext
 import org.linphone.LinphoneApplication.Companion.corePreferences
 import org.linphone.core.tools.Log
+import org.linphone.odoo.DialPadTones
 import org.linphone.utils.LinphoneUtils
 import org.linphone.utils.TouchListener
 
@@ -146,6 +147,7 @@ open class NumpadModel
     @UiThread
     private fun startPlayingDtmf(dtmf: String) {
         if (dtmf.isEmpty() || (!inCallNumpad && !systemPolicyAllowsDtmf)) return
+        if (!inCallNumpad && DialPadTones.play(dtmf[0])) return // Odoo hook: a beep for every key
 
         coreContext.postOnCoreThread { core ->
             Log.i("$TAG Start playing DTMF [$dtmf]")
@@ -156,6 +158,7 @@ open class NumpadModel
     @UiThread
     private fun stopPlayingDtmf(dtmf: String) {
         if (dtmf.isEmpty() || (!inCallNumpad && !systemPolicyAllowsDtmf)) return
+        if (!inCallNumpad && DialPadTones.available) return // Odoo hook: its tones stop by themselves
 
         coreContext.postOnCoreThread { core ->
             Log.i("$TAG Stop playing DTMF [$dtmf]")
