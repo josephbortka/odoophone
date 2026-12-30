@@ -34,12 +34,16 @@ Everything else (calling, encryption, contacts, messages) is Linphone, unchanged
 
 There is no app store listing. Either:
 
-- download the APK from this repository's **Releases** page, if one has been published, and
-  open it on the phone (Android asks once to allow installing from your browser or file
+- download the APK from the [Releases page](https://github.com/josephbortka/odoophone/releases)
+  and open it on the phone (Android asks once to allow installing from your browser or file
   manager); or
 - build it yourself, see [Build](#build).
 
 OdooPhone installs next to Linphone, it does not replace it.
+
+Releases are named after the Linphone version they are built on, followed by `-odooN`. The
+current one, `6.3.0-alpha-odoo1`, is built on Linphone's development branch, so it is marked
+as a pre-release.
 
 ## Set up
 
