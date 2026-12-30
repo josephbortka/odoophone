@@ -52,6 +52,7 @@ import org.linphone.compatibility.Compatibility
 import org.linphone.contacts.ContactsManager
 import org.linphone.core.tools.Log
 import org.linphone.notifications.NotificationsManager
+import org.linphone.odoo.OdooCallerId
 import org.linphone.telecom.TelecomManager
 import org.linphone.utils.ActivityMonitor
 import org.linphone.utils.AppUtils
@@ -1048,6 +1049,14 @@ class CoreContext
             return
         }
 
+        // Odoo hook 1/2: let the user pick which company number to call from
+        if (OdooCallerId.intercept(context, address) {
+                postOnCoreThread { startCall(address, callParams, forceZRTP, localAddress, skipNetworkReachabilityTest) }
+            }
+        ) {
+            return
+        }
+
         val currentCall = core.currentCall
         if (currentCall != null) {
             Log.w(
@@ -1068,6 +1077,7 @@ class CoreContext
         }
 
         params.recordFile = LinphoneUtils.getRecordingFilePathForAddress(address)
+        OdooCallerId.applyTo(params) // Odoo hook 2/2: send the picked number to the PBX
 
         if (localAddress != null) {
             val account = core.accountList.find { account ->

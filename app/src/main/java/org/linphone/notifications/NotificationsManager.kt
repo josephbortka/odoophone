@@ -72,6 +72,7 @@ import org.linphone.core.Friend
 import org.linphone.core.MediaDirection
 import org.linphone.core.RegistrationState
 import org.linphone.core.tools.Log
+import org.linphone.odoo.OdooCallerId
 import org.linphone.ui.main.MainActivity
 import org.linphone.ui.main.MainActivity.Companion.ARGUMENTS_CHAT
 import org.linphone.ui.main.MainActivity.Companion.ARGUMENTS_CONVERSATION_ID
@@ -1484,6 +1485,8 @@ class NotificationsManager
             context,
             channelId
         ).apply {
+            // Odoo hook: which company number the call is on, in place of "Incoming call"
+            setContentText(OdooCallerId.lineFor(context, call))
             try {
                 style.setIsVideo(isVideo)
                 setStyle(style)

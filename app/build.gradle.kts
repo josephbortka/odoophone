@@ -14,8 +14,8 @@ plugins {
     alias(libs.plugins.navigation)
 }
 
-val packageName = "org.linphone"
-val useDifferentPackageNameForDebugBuild = false
+val packageName = "com.oliverpmorton.odoophone" // Odoo fork: its own app ID
+val useDifferentPackageNameForDebugBuild = true // Odoo fork: test builds install next to the release build
 
 val sdkPath = providers.gradleProperty("LinphoneSdkBuildDir").get()
 val googleServices = File(projectDir.absolutePath + "/google-services.json")
@@ -272,6 +272,8 @@ dependencies {
     implementation(libs.openid.appauth)
 
     implementation(libs.linphone)
+
+    implementation(project(":odoo")) // Odoo Phone integration, see odoo/README.md
 
     testImplementation(libs.junit)
     testImplementation(libs.mockk)

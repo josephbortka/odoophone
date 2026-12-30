@@ -51,3 +51,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Linphone"
 include(":app")
+include(":odoo") // Odoo Phone integration, see odoo/README.md

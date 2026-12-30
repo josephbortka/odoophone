@@ -28,6 +28,7 @@ import java.io.File
 import java.io.FileOutputStream
 import org.linphone.LinphoneApplication.Companion.coreContext
 import org.linphone.contacts.ContactLoader.Companion.LINPHONE_ADDRESS_BOOK_FRIEND_LIST
+import org.linphone.odoo.OdooTheme
 
 class CorePreferences
     @UiThread
@@ -364,7 +365,8 @@ class CorePreferences
 
     @get:AnyThread @set:WorkerThread
     var themeMainColor: String
-        get() = config.getString("ui", "theme_main_color", "orange")!!
+        // Odoo hook: the palette nearest to the company's colors, unless left to this setting
+        get() = OdooTheme.linphonePalette(context) ?: config.getString("ui", "theme_main_color", "orange")!!
         set(value) {
             config.setString("ui", "theme_main_color", value)
         }

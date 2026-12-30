@@ -36,6 +36,7 @@ import org.linphone.R
 import org.linphone.compatibility.Compatibility
 import org.linphone.core.tools.Log
 import org.linphone.databinding.SettingsFragmentBinding
+import org.linphone.odoo.OdooSettingsEntry
 import org.linphone.ui.GenericActivity
 import org.linphone.ui.main.MainActivity
 import org.linphone.ui.main.fragment.GenericMainFragment
@@ -156,6 +157,8 @@ class SettingsFragment : GenericMainFragment() {
                 findNavController().navigate(action)
             }
         }
+
+        OdooSettingsEntry.addAbove(binding.advancedSettings) // Odoo hook: "Odoo" row
 
         binding.setAdvancedSettingsClickListener {
             if (findNavController().currentDestination?.id == R.id.settingsFragment) {

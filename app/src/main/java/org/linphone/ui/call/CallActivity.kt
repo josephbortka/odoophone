@@ -57,6 +57,7 @@ import org.linphone.compatibility.Api28Compatibility
 import org.linphone.compatibility.Compatibility
 import org.linphone.core.tools.Log
 import org.linphone.databinding.CallActivityBinding
+import org.linphone.odoo.OdooTheme
 import org.linphone.telecom.RedirectionHandler
 import org.linphone.ui.GenericActivity
 import org.linphone.ui.call.conference.fragment.ActiveConferenceCallFragmentDirections
@@ -114,7 +115,8 @@ class CallActivity : GenericActivity() {
     }
 
     override fun getTheme(): Resources.Theme {
-        val mainColor = corePreferences.themeMainColor
+        // Odoo hook: the call screen takes the colors of the company the call is on
+        val mainColor = OdooTheme.callPalette(applicationContext ?: this) ?: corePreferences.themeMainColor
         val theme = super.getTheme()
         when (mainColor) {
             "terracotta" -> theme.applyStyle(R.style.Theme_LinphoneInCallTerracotta, true)
